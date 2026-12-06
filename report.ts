@@ -44,7 +44,9 @@ function comparison(requested: string | null, recorded: string | null) {
   if (!requested || !recorded) return 'unknown';
   if (requested === recorded) return 'match';
   if (['opus', 'sonnet', 'haiku'].includes(requested)) {
-    return family(recorded) === requested ? 'match' : 'mismatch';
+    const recordedFamily = family(recorded);
+    if (!['opus', 'sonnet', 'haiku'].includes(recordedFamily)) return 'unknown';
+    return recordedFamily === requested ? 'match' : 'mismatch';
   }
   // Provider IDs and aliases can refer to the same version without spelling it identically.
   if (family(requested) !== requested && family(requested) === family(recorded)) return 'unknown';
