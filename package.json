@@ -1,5 +1,5 @@
 {
-  "name": "whichmodel",
+  "name": "claude-whichmodel",
   "version": "0.1.0",
   "description": "See which model Claude Code recorded for each response and subagent",
   "type": "module",
