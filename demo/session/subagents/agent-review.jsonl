@@ -1,0 +1,2 @@
+{"type":"assistant","message":{"id":"msg-agent-1","model":"claude-haiku-4-5-20251001","usage":{"input_tokens":42,"output_tokens":2}}}
+{"type":"assistant","message":{"id":"msg-agent-1","model":"claude-haiku-4-5-20251001","usage":{"input_tokens":42,"output_tokens":16}}}
