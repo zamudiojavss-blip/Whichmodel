@@ -1,50 +1,39 @@
 # whichmodel
 
-Audit the models recorded in your local Claude Code sessions. See parent and
-subagent responses together and spot when a subagent's recorded model differs
-from its explicit launch request.
+Inspect the model IDs and token counts Claude Code recorded in a session, including subagent transcripts. Flag an explicit subagent model request when the linked transcript records a different model.
+
+The bundled demo is synthetic:
 
 ```text
 agent-review #1  sonnet → claude-haiku-4-5-20251001  (42 input, 16 output)  MISMATCH
 ```
 
-The example comes from the bundled synthetic demo.
+## Run
 
-## Try it
-
-Requires Node.js 22.18 or newer. From a checkout:
+Requires Node.js 22.18 or newer.
 
 ```sh
-node cli.ts --demo
-node cli.ts
-node cli.ts /path/to/session.jsonl --json
+npx whichmodel --demo
+npx whichmodel
+npx whichmodel /path/to/session.jsonl
+npx whichmodel /path/to/session.jsonl --json
 ```
 
-Use `npx whichmodel --demo` for a synthetic example. It shows the report format, not a real session.
+With no path, it reads the most recently modified transcript under `~/.claude/projects`. Set `CLAUDE_CONFIG_DIR` to use a different Claude configuration directory. The report reads transcript files locally and does not include prompts or tool output.
 
-With no path, the CLI opens the most recently modified session under
-`~/.claude/projects`. It honors `CLAUDE_CONFIG_DIR` and reads sibling
-`<session>/subagents/agent-*.jsonl` files. It runs locally without sending
-transcript contents over the network or printing prompts and tool output.
+## What it reports
 
-## How to read the report
+Each row represents a recorded assistant message. Streaming fragments with the same message ID count once per transcript. The model breakdown is the share of assistant messages, not token share. Input and output counts come from the transcript's `message.usage` fields.
 
-Each row represents one recorded assistant response. Streaming fragments with
-the same message ID count once within a transcript. The breakdown measures
-response count. Token columns show the input and output counters recorded in
-the transcript. Cached input uses separate counters, and some Claude Code
-versions may omit final usage totals.
+A mismatch compares an explicit `model` on an Agent or Task tool call with `message.model` in the linked subagent transcript. Requests such as `sonnet` match versioned Sonnet model IDs. A question mark means the transcript did not provide a model or an unambiguous link. The recorded model is what Claude Code wrote to the transcript, not an independent provider measurement.
 
-Mismatch checks compare an explicit Agent or Task launch model with
-`message.model` in the linked child transcript. A family request such as
-`sonnet` matches a versioned Sonnet ID. A question mark means that model field
-is unavailable. The launch request is the comparison baseline for later
-responses in the same agent trace. The recorded ID is Claude Code's account
-of the response, with no independent provider verification.
+Some Claude Code versions may omit final usage totals. Cached input counters are available separately in the source transcript and are not added to the displayed input count.
+
+## References
 
 - [Reported subagent model override](https://github.com/anthropics/claude-code/issues/57718)
 - [Reported missing final usage](https://github.com/anthropics/claude-code/issues/100830)
-- [Transcript linkage reference](https://github.com/frederick-douglas-pearce/claude-code-sessions/blob/main/reference/subagent-traces.md)
+- [Subagent transcript linkage reference](https://github.com/frederick-douglas-pearce/claude-code-sessions/blob/main/reference/subagent-traces.md)
 
 ## Develop
 
