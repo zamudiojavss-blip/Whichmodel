@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="375" viewBox="0 0 900 375" role="img" aria-labelledby="title description">
+  <title id="title">Whichmodel terminal demo</title>
+  <desc id="description">Sample Claude Code audit. Two responses were recorded as Opus. An explicit Sonnet request for a subagent was recorded as Haiku and flagged as a mismatch. The response shares are 66.7 percent Opus and 33.3 percent Haiku.</desc>
+  <rect x="1" y="1" width="898" height="373" rx="16" fill="#0f1726" stroke="#4b5c75" stroke-width="2"/>
+  <path d="M17 2H883Q898 2 898 17V49H2V17Q2 2 17 2Z" fill="#1b2739"/>
+  <path d="M2 49H898" stroke="#394a63"/>
+  <circle cx="24" cy="25" r="5" fill="#f38d9b"/>
+  <circle cx="42" cy="25" r="5" fill="#efc77a"/>
+  <circle cx="60" cy="25" r="5" fill="#7bcfb0"/>
+  <text x="450" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#cdd8e8">Whichmodel · Terminal</text>
+  <g font-family="Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="16" xml:space="preserve">
+    <text x="30" y="85" fill="#e7eef8"><tspan fill="#85e1bc">$</tspan> npx claude-whichmodel --demo</text>
+    <text x="30" y="120" fill="#a9b9cf">Claude Code model audit (synthetic demo)</text>
+    <text x="30" y="154" fill="#dbe5f4">session #1  ? → <tspan fill="#a7bbff">claude-opus-4-6</tspan>  (100 input, 12 output)</text>
+    <text x="30" y="182" fill="#dbe5f4">session #2  ? → <tspan fill="#a7bbff">claude-opus-4-6</tspan>  (130 input, 20 output)</text>
+    <rect x="17" y="196" width="866" height="35" rx="6" fill="#2d260f"/>
+    <text x="30" y="219" fill="#f4e7ce">agent-review #1  sonnet → <tspan fill="#ffd588">claude-haiku-4-5-20251001</tspan>  (42 input, 16 output)  <tspan fill="#ffd588" font-weight="bold">MISMATCH</tspan></text>
+    <path d="M30 251H870" stroke="#394a63"/>
+    <text x="30" y="280" fill="#cdd8e8">Share of recorded assistant responses</text>
+    <text x="30" y="311" fill="#a7bbff">opus  66.7% (2)</text>
+    <text x="870" y="311" text-anchor="end" fill="#ffd588">haiku  33.3% (1)</text>
+  </g>
+  <rect x="30" y="326" width="840" height="9" rx="4.5" fill="#ffd588"/>
+  <path d="M34.5 326H590V335H34.5A4.5 4.5 0 0 1 34.5 326Z" fill="#a7bbff"/>
+</svg>
