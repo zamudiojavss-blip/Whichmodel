@@ -10,8 +10,6 @@ Requires Node.js 22.18 or newer.
 npx claude-whichmodel --demo
 ```
 
-![Terminal demo with two Opus responses and a Sonnet request recorded as Haiku, flagged as a mismatch](assets/demo.svg)
-
 The demo uses sample data. Run `npx claude-whichmodel` to inspect your latest saved Claude Code session. [View the package on npm](https://www.npmjs.com/package/claude-whichmodel)
 
 From a checkout of this repository:
