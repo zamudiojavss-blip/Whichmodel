@@ -10,13 +10,13 @@ agent-review #1  sonnet → claude-haiku-4-5-20251001  (42 input, 16 output)  MI
 
 ## Run
 
-Requires Node.js 22.18 or newer.
+Requires Node.js 22.18 or newer. From a checkout of this repository:
 
 ```sh
-npx whichmodel --demo
-npx whichmodel
-npx whichmodel /path/to/session.jsonl
-npx whichmodel /path/to/session.jsonl --json
+node cli.ts --demo
+node cli.ts
+node cli.ts /path/to/session.jsonl
+node cli.ts /path/to/session.jsonl --json
 ```
 
 With no path, it reads the most recently modified transcript under `~/.claude/projects`. Set `CLAUDE_CONFIG_DIR` to use a different Claude configuration directory. The report reads transcript files locally and does not include prompts or tool output.
