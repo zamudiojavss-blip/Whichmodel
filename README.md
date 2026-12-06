@@ -10,7 +10,16 @@ agent-review #1  sonnet → claude-haiku-4-5-20251001  (42 input, 16 output)  MI
 
 ## Run
 
-Requires Node.js 22.18 or newer. From a checkout of this repository:
+Requires Node.js 22.18 or newer.
+
+```sh
+npx claude-whichmodel --demo
+npx claude-whichmodel
+```
+
+The demo uses sample data. Run the command without `--demo` to inspect your latest local session. [View the package on npm](https://www.npmjs.com/package/claude-whichmodel)
+
+From a checkout of this repository:
 
 ```sh
 node cli.ts --demo
