@@ -1,23 +1,18 @@
-# whichmodel
+# Whichmodel
 
 Inspect the model IDs and token counts Claude Code recorded in a session, including subagent transcripts. Flag an explicit subagent model request when the linked transcript records a different model.
 
-The bundled demo is synthetic:
-
-```text
-agent-review #1  sonnet → claude-haiku-4-5-20251001  (42 input, 16 output)  MISMATCH
-```
-
-## Run
+## Try it
 
 Requires Node.js 22.18 or newer.
 
 ```sh
 npx claude-whichmodel --demo
-npx claude-whichmodel
 ```
 
-The demo uses sample data. Run the command without `--demo` to inspect your latest local session. [View the package on npm](https://www.npmjs.com/package/claude-whichmodel)
+![Terminal demo with two Opus responses and a Sonnet request recorded as Haiku, flagged as a mismatch](assets/demo.svg)
+
+The demo uses sample data. Run `npx claude-whichmodel` to inspect your latest saved Claude Code session. [View the package on npm](https://www.npmjs.com/package/claude-whichmodel)
 
 From a checkout of this repository:
 
