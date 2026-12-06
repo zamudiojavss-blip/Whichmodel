@@ -1,0 +1,3 @@
+{"type":"assistant","message":{"id":"msg-main-1","model":"claude-opus-4-6","usage":{"input_tokens":100,"output_tokens":12},"content":[{"type":"tool_use","name":"Agent","id":"toolu-review","input":{"model":"sonnet"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu-review"}]},"toolUseResult":{"agentId":"review"}}
+{"type":"assistant","message":{"id":"msg-main-2","model":"claude-opus-4-6","usage":{"input_tokens":130,"output_tokens":20}}}
