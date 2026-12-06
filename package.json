@@ -1,0 +1,22 @@
+{
+  "name": "whichmodel",
+  "version": "0.1.0",
+  "description": "See which model Claude Code recorded for each response and subagent",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "whichmodel": "./dist/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.ts --demo",
+    "build": "node build.mjs",
+    "prepack": "npm run build"
+  },
+  "files": [
+    "dist",
+    "demo"
+  ]
+}
